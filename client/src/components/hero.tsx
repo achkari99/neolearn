@@ -5,7 +5,7 @@ import generatedHeroImage from "@assets/generated_images/abstract_neo-brutalist_
 
 export default function Hero() {
   return (
-    <div className="relative min-h-[90vh] flex flex-col justify-center overflow-hidden border-b-2 border-black bg-white">
+    <div className="relative min-h-[100vh] flex flex-col justify-center overflow-hidden border-b-2 border-black bg-white">
       {/* Background Decor */}
       <div className="absolute inset-0 bg-dot-pattern opacity-30 pointer-events-none" />
       <div className="absolute top-20 right-20 w-32 h-32 bg-secondary rounded-full blur-3xl opacity-20" />
@@ -47,10 +47,12 @@ export default function Hero() {
               </button>
             </Link>
             
-            <button className="px-8 py-4 bg-white text-black font-bold text-xl uppercase tracking-wider border-2 border-black hover:bg-muted transition-colors flex items-center gap-3">
-              <Code className="w-6 h-6" />
-              <span>View Curriculum</span>
-            </button>
+            <Link href="/curriculum">
+              <button className="px-8 py-4 bg-white text-black font-bold text-xl uppercase tracking-wider border-2 border-black hover:bg-muted transition-colors flex items-center gap-3">
+                <Code className="w-6 h-6" />
+                <span>View Curriculum</span>
+              </button>
+            </Link>
           </motion.div>
 
           <div className="pt-8 border-t-2 border-black/10 flex gap-8">

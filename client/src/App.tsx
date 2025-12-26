@@ -10,6 +10,7 @@ import SkillTree from "@/pages/skill-tree";
 import ProfilePage from "@/pages/profile";
 import LeaderboardPage from "@/pages/leaderboard";
 import InstructorStudio from "@/pages/instructor-studio";
+import CurriculumPage from "@/pages/curriculum";
 
 function Router() {
   return (
@@ -21,6 +22,7 @@ function Router() {
       <Route path="/profile" component={ProfilePage} />
       <Route path="/leaderboard" component={LeaderboardPage} />
       <Route path="/studio" component={InstructorStudio} />
+      <Route path="/curriculum" component={CurriculumPage} />
       <Route component={NotFound} />
     </Switch>
   );
