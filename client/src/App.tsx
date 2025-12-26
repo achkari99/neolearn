@@ -11,6 +11,7 @@ import ProfilePage from "@/pages/profile";
 import LeaderboardPage from "@/pages/leaderboard";
 import InstructorStudio from "@/pages/instructor-studio";
 import CurriculumPage from "@/pages/curriculum";
+import UnitsPage from "@/pages/units";
 
 function Router() {
   return (
@@ -23,6 +24,7 @@ function Router() {
       <Route path="/leaderboard" component={LeaderboardPage} />
       <Route path="/studio" component={InstructorStudio} />
       <Route path="/curriculum" component={CurriculumPage} />
+      <Route path="/curriculum/:pathId/units" component={UnitsPage} />
       <Route component={NotFound} />
     </Switch>
   );
