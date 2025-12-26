@@ -1,4 +1,4 @@
-import { Switch, Route } from "wouter";
+import { Switch, Route, Redirect } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -25,6 +25,9 @@ function Router() {
       <Route path="/studio" component={InstructorStudio} />
       <Route path="/curriculum" component={CurriculumPage} />
       <Route path="/curriculum/:pathId/units" component={UnitsPage} />
+      <Route path="/units">
+        <Redirect to="/curriculum/1/units" />
+      </Route>
       <Route component={NotFound} />
     </Switch>
   );

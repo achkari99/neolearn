@@ -223,7 +223,7 @@ export default function CurriculumPage() {
                     <span>Complete prerequisites</span>
                   </div>
                 ) : (
-                  <Link href={`/curriculum/${path.id}`}>
+                  <Link href={`/curriculum/${path.id}/units`}>
                     <button className="w-full px-4 py-3 bg-black text-white font-bold uppercase hover:bg-primary transition-colors flex items-center justify-center gap-2 border-2 border-black">
                       <span>{path.status === "completed" ? "Review" : "Continue"}</span>
                       <ArrowRight className="w-4 h-4" />
