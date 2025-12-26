@@ -7,6 +7,9 @@ import Home from "@/pages/home";
 import Dashboard from "@/pages/dashboard";
 import UnitPage from "@/pages/unit";
 import SkillTree from "@/pages/skill-tree";
+import ProfilePage from "@/pages/profile";
+import LeaderboardPage from "@/pages/leaderboard";
+import InstructorStudio from "@/pages/instructor-studio";
 
 function Router() {
   return (
@@ -15,6 +18,9 @@ function Router() {
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/unit/:id" component={UnitPage} />
       <Route path="/skills" component={SkillTree} />
+      <Route path="/profile" component={ProfilePage} />
+      <Route path="/leaderboard" component={LeaderboardPage} />
+      <Route path="/studio" component={InstructorStudio} />
       <Route component={NotFound} />
     </Switch>
   );
