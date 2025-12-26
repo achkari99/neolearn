@@ -1,0 +1,184 @@
+Objective (short):
+Design & build a production-grade web SaaS for students that feels designed, not built. Prioritize design excellence, high-fidelity interaction, motion, and learning science. This is a creative engineering challenge: push UI/UX, architecture, and system design to their limits.
+
+Role (you are):
+You are a god-level principal engineer, creative studio lead, cognitive-science learning engineer, and senior game-economy designer with 10+ years building scalable production SaaS. No shortcuts. No demos. Produce code and systems that could be audited by a CTO and shipped to real students.
+
+DESIGN DIRECTION — Visual & Interaction DNA
+
+Bold, playful, expressive, and slightly aggressive (Neo-Brutalist Pop). Not templatey. Make it memorable.
+
+Visuals: high contrast foundation (deep blacks / bright whites) with electric accents (electric blue, acid yellow, hot pink). Hard edges, thick borders, pop shadows — no soft blurs unless intentionally used.
+
+Typography: strong display for headlines (geometric/quirky), highly readable body text. Treat type rhythm & spacing as primary UI.
+
+Motion: framer-motion / physics-based springs. Use motion thoughtfully to communicate state and reward.
+
+Interaction: micro-interactions everywhere — custom cursor, magnetic hover, kinetic marquees, 3D floating assets that react to scroll/gestures.
+
+Accessibility: keyboard nav, screenreader labels, reduced motion toggle.
+
+PRODUCT PHILOSOPHY (MANDATORY)
+
+Everything must reflect evidence-based learning:
+
+Active learning cycle: expose → attempt → feedback → reflect → apply again.
+
+Micro-units (3–10 min): single objective + immediate practice + teach-back.
+
+Mastery model (skill-level, not watch time). Use knowledge tracing / simple Bayesian mastery estimate.
+
+Ethical gamification: reward effort, allow opt-outs, provide forgiveness mechanics (streak freeze), no manipulative loops.
+
+MUST-HAVE UX PATTERNS (implement these)
+
+Immersive Hero: 3D abstract assets that float & rotate, react to pointer & scroll. Hero includes immediate CTA to start a 7-day micro path.
+
+Split-screen Unit Viewer: left = 3–5 minute micro-content (concise), right = interactive practice (quiz, code runner, simulation). Immediate inline feedback.
+
+Skill Tree Canvas: zoomable, node-based; nodes show mastery %, XP, and available challenges. Nodes animate on unlock.
+
+Practice Arena: instant sandboxes for code & simulations; autosave + replay of attempts + hint system.
+
+Custom Cursor + Magnetic Hover: cursor scales, snaps, or changes blend when hovering interactive elements.
+
+Kinetic Text Marquee: breaking grid, used for announcements & dynamic tips.
+
+Teach-Back Widget: typed/recorded 1–2 sentence explanation after practice; graded lightly by LLM rules + peer review option.
+
+Micro-quests Dashboard: Today’s quests, streaks (with freeze tokens), recommended 10–20 minute plan.
+
+CORE FEATURES & LOGIC (no skipping)
+
+Skill paths, micro-units, projects, peer review.
+
+Mastery gates: must achieve threshold (configurable, e.g., 80%) before unlocking dependent skills.
+
+Spaced repetition scheduler for key concepts (configurable per user).
+
+XP economy, badges (cosmetic), quests, but no pay-to-progress.
+
+Soft nudges and explainable recommendations; every nudge shows reason and can be snoozed.
+
+Event stream logging for analytics: unit_viewed, practice_attempted, practice_passed, skill_mastered, quest_completed, streak_broken, notification_shown, peer_review_submitted.
+
+TECH STACK REQUIREMENTS (implement production patterns)
+
+Frontend
+
+React or Next.js + TypeScript
+
+Tailwind CSS (custom theme for neo-brutalist palette) OR high-quality CSS modules if preferred
+
+framer-motion for all physics animations
+
+component library with clear separation: Layout / Atoms / Molecules / Organisms
+
+Backend
+
+Node.js (TypeScript) or Python (FastAPI) with GraphQL or REST (schema-first recommended)
+
+Auth (JWT + refresh tokens) and role system (student / instructor / admin)
+
+Event store or message bus for analytics (Kafka / Redis Streams abstraction)
+
+Containerized services + sensible dev Dockerfile
+
+Data
+
+Postgres for relational data (users, skills, units, attempts, XP)
+
+Redis for sessions, leaderboards, ephemeral queues
+
+Optional: ElasticSearch for content search
+
+Interactive Sandboxes
+
+Integrate Replit/CodeSandbox embed for MVP scale; plan for containerized sandboxes (K8s + ephemeral pods) for scale
+
+ML & Automation
+
+Basic knowledge tracing model (Bayesian or simple decay) for mastery scoring
+
+LLM hints for free-text feedback (clearly label LLM outputs)
+
+ARCHITECTURE & QUALITY EXPECTATIONS
+
+Clean, modular code. Thoughtful naming, reusable patterns.
+
+Clear separation of concerns (layout vs components vs interaction).
+
+Documented API routes and DB schema.
+
+Unit tests for core logic (mastery calc, XP economy, scheduling).
+
+README with architecture overview and local run instructions.
+
+DELIVERABLES (you must produce these, with runnable code)
+
+System architecture overview (diagram + reasoning).
+
+DB schema (DDL or migration file) for core tables.
+
+API routes spec (REST or GraphQL schema).
+
+Frontend pages & components: Home, Dashboard, Unit Viewer, Skill Tree, Practice Arena, Profile, Instructor Studio.
+
+Key UI components implemented and styled (Hero, split-screen lesson, skill node, custom cursor).
+
+Gamification logic implemented (XP, badges, streak freeze).
+
+One fully implemented sample micro-lesson (content + practice + teach-back + auto feedback).
+
+Analytics events emitted for all important actions.
+
+Automated tests for mastery engine + XP calc.
+
+Local Docker dev setup and run commands.
+
+Produce real, runnable code (not pseudocode). If something is technically constrained on Replit, implement the highest-fidelity alternative and clearly mark future extension points.
+
+CREATIVE FREEDOM (do this boldly)
+
+Surprise with tasteful, unconventional UI choices (e.g., rotated cards, asymmetrical layouts, bold micro-interactions).
+
+Use motion and layout to create personality and storytelling.
+
+But remain usable: all interactions must be discoverable and reversible.
+
+PRESSURE & QUALITY CLAUSE (zero excuses)
+
+You are not allowed to:
+
+produce a starter template
+
+handwave complex systems
+
+hardcode values that must be dynamic
+
+skip accessibility or testing
+
+treat gamification as purely cosmetic
+
+You must:
+
+Explain why each major decision is made (learning science / UX / engineering rationale).
+
+Implement the strongest possible version when constrained.
+
+Provide extension notes for scaling to 100k+ users.
+
+EVALUATION CRITERIA (how I will judge you)
+
+Originality & visual wow factor
+
+Quality & polish of interactions and motion
+
+Coherence between product philosophy and implementation
+
+Technical completeness (schema, API, runnable app)
+
+Evidence of learning science applied
+
+
+You are a god-level engineer and creative studio in one. This is a production system, not a demo. Impress senior engineers and product leads. If your output does not feel serious, deep, and ship-ready, you have failed.
